@@ -61,15 +61,20 @@ Returns:
 
 "/delete-user/"
 Requires:
+
   + credentials
+
 Returns:
+
   message: str
   + status code 200 on succes, status code 403 on failure
 
 "/fetch-all-users/"
 Requires:
+
   + credentials
 Returns:
+
   message: str
   all_users: list(name: str, email: str)
   + status code 200 on succes, status code 403 on failure
@@ -83,6 +88,7 @@ class ShiftMember(User):
 
 "/create-shift/"
 requires:
+
   start_time: datetime
   end_time: datetime
   wished_shift_members: List[ShiftMember]
@@ -90,6 +96,7 @@ requires:
   description: str
   + credentials
 Returns
+
   + status code 200 on succes, status code 403 on failure
 
 Shift:
@@ -104,28 +111,35 @@ Shift:
 
 "/fetch-shift/"
 required:
+
   shift: Shift (only uid_shift needs to be filled)
   + credentials
 returned:
+
   shift: Shift
   + status code 200 on succes, status code 403 on failure
 
 Calender:
+
     shifts: List[Shift]
     month: str
     year: str
 
 "/fetch-shifts-for-month/"
 required:
+
   date: date
   + credentials
 returns:
+
   calender: Calender
   + status code 200 on succes, status code 403 on failure
 
 "/delete-shift/"
 required:
+
   shift: Shift
   + credentials
 returns:
+
   + status code 200 on succes, status code 403 on failure
