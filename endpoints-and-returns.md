@@ -1,5 +1,8 @@
-Example of a JS request to the server:
+# API Documentation
 
+## Example of a JavaScript Request to the Server
+
+```javascript
 async function createUser(name, email, phone, role, username, password) {
     const url = 'https://example.com/create-user/';
     const userData = {
@@ -32,101 +35,114 @@ async function createUser(name, email, phone, role, username, password) {
         console.error('Error creating user:', error);
     }
 }
+Available Endpoints
 
-Available endpoints:
-
-- Credentials = cookie... Should parse the users data automatically
-
-"/create-user/"
+/create-user/
 Requires:
-  name: str
-  email: str
-  phone: Optional[str] = None
-  role: str
-  username: str
-  password: str
-  + credentials
 
+name: str
+email: str
+phone: Optional[str] = None
+role: str
+username: str
+password: str
+credentials (handled via cookie)
 Returns:
-  message: str
-  + status code 200 on success, status code 403 on failure
 
-"/fetch-user/"
+message: str
+status code 200 on success
+status code 403 on failure
+/fetch-user/
 Requires:
-  username: str
-  password: str
-Returns:
-  message: str
-  + status code 200 on succes, status code 403 on failure
 
-"/delete-user/"
+username: str
+password: str
+Returns:
+
+message: str
+status code 200 on success
+status code 403 on failure
+/delete-user/
 Requires:
-  + credentials
 
+credentials
 Returns:
-  message: str
-  + status code 200 on succes, status code 403 on failure
 
-"/fetch-all-users/"
+message: str
+status code 200 on success
+status code 403 on failure
+/fetch-all-users/
 Requires:
-  + credentials
+
+credentials
 Returns:
-  message: str
-  all_users: list(name: str, email: str)
-  + status code 200 on succes, status code 403 on failure
 
-class ShiftMember(User):
-    shift_id: str
-    uid_user: str
-    attendance: bool
-    wished: bool
-    activemember: bool
+message: str
+all_users: list containing name: str, email: str
+status code 200 on success
+status code 403 on failure
+Classes
 
-"/create-shift/"
-requires:
-  start_time: datetime
-  end_time: datetime
-  wished_shift_members: List[ShiftMember]
-  actual_shift_members: List[ShiftMember]
-  description: str
-  + credentials
-Returns
-  + status code 200 on succes, status code 403 on failure
+ShiftMember
+shift_id: str
+uid_user: str
+attendance: bool
+wished: bool
+activemember: bool
+Shift
+uid_shift: str
+start_time: datetime
+end_time: datetime
+wished_shift_members: List[ShiftMember]
+actual_shift_members: List[ShiftMember]
+active: bool
+description: str
+credentials
+Calender
+shifts: List[Shift]
+month: str
+year: str
+Shift Related Endpoints
 
-Shift:
-  uid_shift: str
-  start_time: datetime
-  end_time: datetime
-  wished_shift_members: List[ShiftMember]
-  actual_shift_members: List[ShiftMember]
-  active: bool
-  description: str
-  + credentials
+/create-shift/
+Requires:
 
-"/fetch-shift/"
-required:
-  shift: Shift (only uid_shift needs to be filled)
-  + credentials
-returned:
-  shift: Shift
-  + status code 200 on succes, status code 403 on failure
+start_time: datetime
+end_time: datetime
+wished_shift_members: List[ShiftMember]
+actual_shift_members: List[ShiftMember]
+description: str
+credentials
+Returns:
 
-Calender:
-    shifts: List[Shift]
-    month: str
-    year: str
+status code 200 on success
+status code 403 on failure
+/fetch-shift/
+Required:
 
-"/fetch-shifts-for-month/"
-required:
-  date: date
-  + credentials
-returns:
-  calender: Calender
-  + status code 200 on succes, status code 403 on failure
+shift: Shift (only uid_shift needs to be filled)
+credentials
+Returned:
 
-"/delete-shift/"
-required:
-  shift: Shift
-  + credentials
-returns:
-  + status code 200 on succes, status code 403 on failure
+shift: Shift
+status code 200 on success
+status code 403 on failure
+/fetch-shifts-for-month/
+Required:
+
+date: date
+credentials
+Returns:
+
+calender: Calender
+status code 200 on success
+status code 403 on failure
+/delete-shift/
+Required:
+
+shift: Shift
+credentials
+Returns:
+
+status code 200 on success
+status code 403 on failure
