@@ -102,7 +102,7 @@ class ShiftMember(User):
   description: str
   + credentials
 
-##"/fetch-shift/"
+## "/fetch-shift/"
 ### required:
   shift: Shift (only uid_shift needs to be filled)
   + credentials
