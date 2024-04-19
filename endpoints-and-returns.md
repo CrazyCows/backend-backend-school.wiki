@@ -10,7 +10,6 @@ async function createUser(name, email, phone, role, username, password) {
         username: username,
         password: password
     };
-
     try {
         const response = await fetch(url, {
             method: 'POST',
