@@ -34,7 +34,8 @@ async function createUser(name, email, phone, role, username, password) {
     } catch (error) {
         console.error('Error creating user:', error);
     }
-}
+}```
+
 Available Endpoints
 
 /create-user/
