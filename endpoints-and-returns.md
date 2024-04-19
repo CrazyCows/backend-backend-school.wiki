@@ -111,22 +111,22 @@ Available endpoints:
   shift: Shift
   + status code 200 on succes, status code 403 on failure
 
-## Calender:
+### Calender:
     shifts: List[Shift]
     month: str
     year: str
 
-### "/fetch-shifts-for-month/"
-## required:
+## "/fetch-shifts-for-month/"
+### required:
   date: date
   + credentials
-## returns:
+### returns:
   calender: Calender
   + status code 200 on succes, status code 403 on failure
 
-### "/delete-shift/"
-## required:
+## "/delete-shift/"
+### required:
   shift: Shift
   + credentials
-## returns:
+### returns:
   + status code 200 on succes, status code 403 on failure
