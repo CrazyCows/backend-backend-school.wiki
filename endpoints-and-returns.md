@@ -1,8 +1,7 @@
 Example of a JS request to the server:
 
-
 async function createUser(name, email, phone, role, username, password) {
-    const url = 'https://example.com/create-user/'; // Replace with your actual API URL
+    const url = 'https://example.com/create-user/';
     const userData = {
         name: name,
         email: email,
