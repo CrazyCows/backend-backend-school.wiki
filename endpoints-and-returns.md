@@ -93,6 +93,7 @@ Available endpoints:
   + status code 200 on succes, status code 403 on failure
 
 ## Shift:
+```
   uid_shift: str
   start_time: datetime
   end_time: datetime
@@ -100,6 +101,7 @@ Available endpoints:
   actual_shift_members: List[ShiftMember]
   active: bool
   description: str
+```
 
 ## "/fetch-shift/"
 ### required:
