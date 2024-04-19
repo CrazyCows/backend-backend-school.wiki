@@ -74,7 +74,7 @@ Available endpoints:
   all_users: list(name: str, email: str)
   + status code 200 on succes, status code 403 on failure
 
-class ShiftMember(User):
+## ShiftMember:
     shift_id: str
     uid_user: str
     attendance: bool
@@ -100,7 +100,6 @@ class ShiftMember(User):
   actual_shift_members: List[ShiftMember]
   active: bool
   description: str
-  + credentials
 
 ## "/fetch-shift/"
 ### required:
