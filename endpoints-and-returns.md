@@ -38,8 +38,8 @@ Available endpoints:
 
 - Credentials = cookie... Should parse the users data automatically
 
-# "/create-user/"
-## Requires:
+## "/create-user/"
+### Requires:
   name: str
   email: str
   phone: Optional[str] = None
@@ -47,31 +47,29 @@ Available endpoints:
   username: str
   password: str
   + credentials
-
-Returns:
+### Returns:
   message: str
   + status code 200 on success, status code 403 on failure
 
-"/fetch-user/"
-Requires:
+## "/fetch-user/"
+### Requires:
   username: str
   password: str
-Returns:
+### Returns:
   message: str
   + status code 200 on succes, status code 403 on failure
 
-"/delete-user/"
-Requires:
+## "/delete-user/"
+### Requires:
   + credentials
-
-Returns:
+### Returns:
   message: str
   + status code 200 on succes, status code 403 on failure
 
-"/fetch-all-users/"
-Requires:
+## "/fetch-all-users/"
+### Requires:
   + credentials
-Returns:
+### Returns:
   message: str
   all_users: list(name: str, email: str)
   + status code 200 on succes, status code 403 on failure
@@ -83,18 +81,18 @@ class ShiftMember(User):
     wished: bool
     activemember: bool
 
-"/create-shift/"
-requires:
+## "/create-shift/"
+### requires:
   start_time: datetime
   end_time: datetime
   wished_shift_members: List[ShiftMember]
   actual_shift_members: List[ShiftMember]
   description: str
   + credentials
-Returns
+### Returns
   + status code 200 on succes, status code 403 on failure
 
-Shift:
+## Shift:
   uid_shift: str
   start_time: datetime
   end_time: datetime
@@ -104,30 +102,30 @@ Shift:
   description: str
   + credentials
 
-"/fetch-shift/"
-required:
+##"/fetch-shift/"
+### required:
   shift: Shift (only uid_shift needs to be filled)
   + credentials
-returned:
+### returned:
   shift: Shift
   + status code 200 on succes, status code 403 on failure
 
-Calender:
+## Calender:
     shifts: List[Shift]
     month: str
     year: str
 
-"/fetch-shifts-for-month/"
-required:
+### "/fetch-shifts-for-month/"
+## required:
   date: date
   + credentials
-returns:
+## returns:
   calender: Calender
   + status code 200 on succes, status code 403 on failure
 
-"/delete-shift/"
-required:
+### "/delete-shift/"
+## required:
   shift: Shift
   + credentials
-returns:
+## returns:
   + status code 200 on succes, status code 403 on failure
